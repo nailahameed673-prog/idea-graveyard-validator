@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Notifications | Idea Graveyard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Inbox</span><h1>Notifications</h1></div><button class="button" type="button" id="mark-read">Mark all read</button></div>
+<div class="grid-2">
+  {% for idea in ideas %}
+  <article class="card notification"><span class="notification-dot" aria-hidden="true"></span><span class="status success">Session receipt</span><h2>{{ idea.idea_name }} submitted</h2><p class="muted">Saved to this browser session. External persistence is not confirmed.</p>
+    {% if idea.report_status == "sent_to_webhook" %}<p class="muted">n8n accepted the webhook request; downstream sheet and report completion are unverified.</p>
+    {% elif idea.report_status == "delivery_failed" %}<p class="muted">Webhook delivery failed. No report is available.</p>
+    {% else %}<p class="muted">No validation report has been generated.</p>{% endif %}
+  </article>
+  {% else %}
+  <article class="card notification empty-state"><span class="empty-illustration" aria-hidden="true">⌑</span><h2>No submissions yet</h2><p class="muted">Submit an idea to see its session receipt and processing status here.</p><a class="button primary" href="/submit-idea">Submit an idea</a></article>
+  {% endfor %}
+  <article class="card notification"><span class="status pending">Setup notice</span><div class="icon-heading"><span class="icon-tile" aria-hidden="true">⌁</span><h2>External integrations</h2></div><p class="muted">Google Forms, Sheets, Gemini, and n8n require configuration and end-to-end testing before reports can be considered live.</p></article>
+</div>
+{% endblock %}

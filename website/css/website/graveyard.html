@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Idea Graveyard | Startup Lessons & Case Studies{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">Learn from what came before</span>
+    <h1>Where Failed Ideas Become Valuable Lessons.</h1>
+    <p>Explore startup case studies and reported challenges. Company outcomes are complex; use these stories as prompts for research, not simple success-or-failure rules.</p>
+  </div>
+</div>
+<div class="graveyard-tools">
+  <div class="search-row"><input id="graveyard-search" type="search" placeholder="Search companies, industries, or challenges" aria-label="Search startups" data-filter=".startup-card"></div>
+  <select id="graveyard-category" aria-label="Filter by industry">
+    <option value="">All industries</option>
+    {% for category in startups|map(attribute="industry")|unique|sort %}<option value="{{ category }}">{{ category }}</option>{% endfor %}
+  </select>
+</div>
+<div class="grid-3" id="graveyard-list">
+  {% for startup in startups %}
+  {% set slug = startup.name|lower|replace(".", "-")|replace("'", "-")|replace("&", "-")|replace("+", "")|replace(" ", "-") %}
+  <article class="card startup-card reveal" data-category="{{ startup.industry }}">
+    <div class="startup-card-head">
+      <div class="startup-identity">
+        <span class="startup-avatar tombstone-avatar" aria-hidden="true">✦</span>
+        <div><h2>{{ startup.name }}</h2><span class="eyebrow">{{ startup.industry }}</span></div>
+      </div>
+      <span class="status failed">{{ startup.year }}</span>
+    </div>
+    <p class="startup-description">A {{ startup.industry|lower }} startup case study from {{ startup.year }}.</p>
+    <p class="reason-preview"><strong>Reported challenge:</strong> {{ startup.reason }}</p>
+    <div class="startup-meta"><span>Historical case study</span><span>Reported closure / failure</span></div>
+    <div class="button-row">
+      <a class="button primary" href="{{ url_for('failed_startup', startup_slug=slug) }}">View details <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+  {% else %}
+  <article class="card empty-state">
+    <span class="empty-illustration" aria-hidden="true">◈</span>
+    <h2>No case studies available</h2>
+    <p class="muted">No startup records were found in the configured data source.</p>
+  </article>
+  {% endfor %}
+</div>
+<p class="source-note" style="margin-top:20px">Open a case study to review its available source reference and further context.</p>
+{% endblock %}

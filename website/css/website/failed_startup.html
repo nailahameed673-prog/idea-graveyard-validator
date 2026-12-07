@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Startup Details | Idea Graveyard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Historical case study · {{ case.industry }}</span><h1>{{ case.name }}</h1><p>Learn from the available record, then verify the source and context behind this summary.</p></div><a class="button" href="/graveyard">← Back to graveyard</a></div>
+<div class="grid-2">
+  <article class="card"><div class="icon-heading"><span class="icon-tile" aria-hidden="true">◈</span><h2>Startup background</h2></div><p class="muted">{{ case.background }}</p></article>
+  <article class="card"><div class="icon-heading"><span class="icon-tile" aria-hidden="true">✦</span><h2>Original business idea</h2></div><p class="muted">{{ case.idea }}</p></article>
+  <article class="card"><div class="icon-heading"><span class="icon-tile" aria-hidden="true">◎</span><h2>Target market</h2></div><p class="muted">{{ case.market }}</p></article>
+  <article class="card"><div class="icon-heading"><span class="icon-tile" aria-hidden="true">⚑</span><h2>Reported challenge</h2></div><p class="muted">{{ case.went_wrong }}</p></article>
+  <article class="card"><div class="icon-heading"><span class="icon-tile" aria-hidden="true">⌁</span><h2>Reported outcome</h2></div><p class="muted">{{ case.failure }}</p></article>
+  <article class="card"><span class="evidence-label">Source reference</span><h2>Context & lessons</h2><p class="muted">{{ case.lessons|urlize(target="_blank", rel="noopener noreferrer") }}</p></article>
+</div>
+<p class="muted" style="margin-top:16px">Educational case summary, not investment or legal advice. Company outcomes are complex and may have changed after the events described.</p>
+{% endblock %}

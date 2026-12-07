@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Saved Ideas | Idea Graveyard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Library</span><h1>Saved ideas</h1></div><a class="button primary" href="/submit-idea">Add idea</a></div>
+<div class="demo-banner">Saved ideas are stored in this browser session only. Connect Google Sheets through a tested workflow for persistent storage.</div>
+<div class="search-row"><input type="search" placeholder="Search saved ideas" data-filter=".saved-item"></div>
+<div class="grid-2" id="saved-list">
+  {% for idea in ideas %}
+  <article class="card saved-item"><div class="button-row" style="justify-content:space-between"><div class="icon-heading"><span class="icon-tile" aria-hidden="true">☆</span><h2>{{ idea.idea_name }}</h2></div><span class="status pending">Session idea</span></div><p class="muted">{{ idea.business_idea }}</p><p><small class="muted">{{ idea.industry }} · {{ idea.country }}</small></p><div class="button-row"><a class="button" href="/validation-report">Report status</a><form method="post" action="/saved-ideas/{{ idea.id }}/remove"><button class="button danger" type="submit">Remove</button></form></div></article>
+  {% else %}
+  <article class="card empty-state"><span class="empty-illustration" aria-hidden="true">☆</span><h2>No saved ideas yet</h2><p class="muted">Submit an idea, then save it here to return to it later.</p><a class="button primary" href="/submit-idea">Submit your first idea</a></article>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Idea Graveyard{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">Founder workspace</span><h1>Welcome, {{ session.get("user_name", "Founder") }}</h1><p>Your idea work, saved concepts, and next steps in one place.</p></div>
+  <a class="button primary" href="/submit-idea">Submit a new idea</a>
+</div>
+<div class="demo-banner">Prototype dashboard: idea counts below reflect this browser session only. No account or idea data is persisted until external storage is configured.</div>
+<div class="grid-4">
+  <div class="card metric-card"><span class="icon-tile" aria-hidden="true">✎</span><div class="metric">{{ idea_count }}</div><p class="muted">Submitted ideas</p></div>
+  <div class="card metric-card"><span class="icon-tile" aria-hidden="true">◉</span><div class="metric">—</div><p class="muted">Validated reports</p></div>
+  <div class="card metric-card"><span class="icon-tile" aria-hidden="true">⚑</span><div class="metric">—</div><p class="muted">Risk assessments</p></div>
+  <div class="card metric-card"><span class="icon-tile" aria-hidden="true">☆</span><div class="metric">{{ saved_count }}</div><p class="muted">Saved ideas</p></div>
+</div>
+<div class="grid-2" style="margin-top:16px">
+  <section class="card"><div class="icon-heading"><span class="icon-tile" aria-hidden="true">✧</span><h2>Quick navigation</h2></div><div class="button-row"><a class="button" href="/validator">AI Validator</a><a class="button" href="/competitor-analysis">Competitors</a><a class="button" href="/market-research">Market</a><a class="button" href="/saved-ideas">Saved Ideas</a></div></section>
+  <section class="card"><h2>Recent activity</h2><div class="timeline">
+    {% for idea in recent_ideas %}
+    <div class="timeline-item"><span class="timeline-dot"></span><div><strong>{{ idea.idea_name }}</strong><br><small class="muted">Submission status: {{ idea.report_status|replace("_", " ") }}</small></div></div>
+    {% else %}
+    <div class="empty-state"><span class="empty-illustration" aria-hidden="true">✦</span><p class="muted">Your first idea is a great place to start.</p><a class="button primary" href="/submit-idea">Submit your first idea</a></div>
+    {% endfor %}
+  </div></section>
+</div>
+{% if recent_ideas %}
+<section class="card" style="margin-top:16px"><h2>Your recent ideas</h2><div class="table-wrap"><table><thead><tr><th>Idea</th><th>Industry</th><th>Report</th><th>Actions</th></tr></thead><tbody>
+{% for idea in recent_ideas %}
+<tr><td>{{ idea.idea_name }}</td><td>{{ idea.industry }}</td><td><span class="status pending">Not analyzed</span></td><td><div class="button-row"><a class="button" href="/validation-report">Report status</a>{% if not idea.saved %}<form method="post" action="/saved-ideas/{{ idea.id }}/save"><button class="button" type="submit">Save</button></form>{% endif %}</div></td></tr>
+{% endfor %}
+</tbody></table></div></section>
+{% endif %}
+{% endblock %}

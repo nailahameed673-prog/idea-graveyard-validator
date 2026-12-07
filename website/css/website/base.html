@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a13">
+  <meta name="description" content="Validate startup ideas, learn from documented startup failures, and make smarter decisions before you build.">
+  <title>{% block title %}Idea Graveyard Validator{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="announcement" aria-label="Idea Graveyard Validator updates">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="marquee-item"><span class="marquee-sparkle" aria-hidden="true">✦</span> Turn your business idea into a smart opportunity</span>
+        <span class="marquee-item"><span class="marquee-sparkle" aria-hidden="true">✦</span> Validate before you invest</span>
+        <span class="marquee-item"><span class="marquee-sparkle" aria-hidden="true">✦</span> Learn from failed startups</span>
+        <span class="marquee-item"><span class="marquee-sparkle" aria-hidden="true">✦</span> Discover risks. Improve ideas. Build smarter.</span>
+        <span class="marquee-item"><span class="marquee-sparkle" aria-hidden="true">✦</span> Powered by AI innovation</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span class="marquee-item"><span class="marquee-sparkle">✦</span> Turn your business idea into a smart opportunity</span>
+        <span class="marquee-item"><span class="marquee-sparkle">✦</span> Validate before you invest</span>
+        <span class="marquee-item"><span class="marquee-sparkle">✦</span> Learn from failed startups</span>
+        <span class="marquee-item"><span class="marquee-sparkle">✦</span> Discover risks. Improve ideas. Build smarter.</span>
+        <span class="marquee-item"><span class="marquee-sparkle">✦</span> Powered by AI innovation</span>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>IDEA GRAVEYARD<span>VALIDATOR</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">Menu</button>
+      <div class="nav-links" id="primary-navigation">
+        <a href="{{ url_for('dashboard') }}" {% if request.endpoint == "dashboard" %}aria-current="page"{% endif %}>Dashboard</a>
+        <a href="{{ url_for('validator') }}" {% if request.endpoint == "validator" %}aria-current="page"{% endif %}>AI Validator</a>
+        <a href="{{ url_for('graveyard') }}" {% if request.endpoint in ["graveyard", "failed_startup"] %}aria-current="page"{% endif %}>Graveyard</a>
+        <a href="{{ url_for('market_research') }}" {% if request.endpoint == "market_research" %}aria-current="page"{% endif %}>Research</a>
+        <a href="{{ url_for('idea_comparison') }}" {% if request.endpoint == "idea_comparison" %}aria-current="page"{% endif %}>Compare</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle color theme"><span aria-hidden="true">☼</span><span class="theme-label">Light</span></button>
+        {% if session.get("user_email") %}
+          <a href="{{ url_for('saved_ideas') }}" {% if request.endpoint == "saved_ideas" %}aria-current="page"{% endif %}>Saved</a>
+          <a class="nav-button" href="{{ url_for('logout') }}">Log out</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" {% if request.endpoint == "login" %}aria-current="page"{% endif %}>Sign in</a>
+          <a href="{{ url_for('register') }}" {% if request.endpoint == "register" %}aria-current="page"{% endif %}>Register</a>
+          <a class="nav-button" href="{{ url_for('submit_idea') }}">Validate an idea <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-shell {% block page_class %}{% endblock %}">
+    {% if request.endpoint != "home" %}
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash {{ category }}" role="status">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="footer-brand-block">
+      <div class="footer-brand">Idea Graveyard Validator</div>
+      <p class="footer-description">A thoughtful workspace to pressure-test ideas, explore startup lessons, and plan your next move with more confidence.</p>
+    </div>
+    <div>
+      <h2 class="footer-title">Explore</h2>
+      <div class="footer-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('validator') }}">AI Validator</a>
+        <a href="{{ url_for('submit_idea') }}">Submit an idea</a>
+      </div>
+    </div>
+    <div>
+      <h2 class="footer-title">Learn</h2>
+      <div class="footer-links">
+        <a href="{{ url_for('graveyard') }}">Idea Graveyard</a>
+        <a href="{{ url_for('failure_analysis') }}">Failure Analysis</a>
+        <a href="{{ url_for('market_research') }}">Market Research</a>
+        <a href="{{ url_for('notifications') }}">Notifications</a>
+      </div>
+    </div>
+    <div class="footer-note">Capstone project · Historical case details link to their available sources. Prototype analyses and demo scores are not investment advice.</div>
+  </footer>
+  <a class="mobile-submit" href="{{ url_for('submit_idea') }}">✦ <span>Submit idea</span></a>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

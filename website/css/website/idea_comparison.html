@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Idea Comparison | Idea Graveyard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Compare options</span><h1>Startup idea comparison</h1></div></div>
+{% if ideas|length < 2 %}<div class="demo-banner">Submit at least two ideas in this browser session to compare their submitted details. Market scores and risk ratings are not generated until a real analysis workflow is connected.</div>{% endif %}
+<div class="card table-wrap"><table class="comparison-table"><thead><tr><th>Criteria</th>{% for idea in ideas %}<th>{{ idea.idea_name }}</th>{% endfor %}</tr></thead><tbody>
+<tr><td>Industry</td>{% for idea in ideas %}<td>{{ idea.industry }}</td>{% endfor %}</tr>
+<tr><td>Target country</td>{% for idea in ideas %}<td>{{ idea.country }}</td>{% endfor %}</tr>
+<tr><td>Estimated investment</td>{% for idea in ideas %}<td>{{ idea.investment }}</td>{% endfor %}</tr>
+<tr><td>Competitors provided</td>{% for idea in ideas %}<td>{{ idea.competitors }}</td>{% endfor %}</tr>
+<tr><td>Market potential</td>{% for idea in ideas %}<td>Not analyzed</td>{% endfor %}</tr>
+<tr><td>Risk assessment</td>{% for idea in ideas %}<td>Not analyzed</td>{% endfor %}</tr>
+</tbody></table></div>
+<div class="card" style="margin-top:16px"><h2>Comparison result</h2><p class="muted">This table compares user-provided information only. No ranking is generated without verified market and AI analysis.</p></div>
+{% endblock %}

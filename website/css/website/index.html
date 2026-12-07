@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}Idea Graveyard Validator | Validate Before You Build{% endblock %}
+{% block page_class %}home-page{% endblock %}
+{% block content %}
+<section class="hero hero-login" aria-labelledby="hero-title">
+  <video class="hero-video" data-video-ready="false" autoplay muted loop playsinline preload="none" poster="{{ url_for('static', filename='images/hero-poster.svg') }}" aria-hidden="true">
+    <source data-src="{{ url_for('static', filename='videos/business.mp4') }}" type="video/mp4">
+  </video>
+  <div class="hero-login-layout">
+    <div class="hero-story">
+      <span class="hero-kicker"><i aria-hidden="true"></i> Built for your next big idea</span>
+      <h1 id="hero-title">Is your startup idea <span>worth building?</span></h1>
+      <p class="hero-subtitle">Submit your idea and get an AI score out of 100 with a clear verdict in seconds.</p>
+      <ul class="hero-highlights">
+        <li><span class="highlight-icon" aria-hidden="true">✦</span><span>AI score out of 100 for every idea</span></li>
+        <li><span class="highlight-icon" aria-hidden="true">⚖</span><span>Clear verdict: Build It, Improve It or Bury It</span></li>
+        <li><span class="highlight-icon" aria-hidden="true">◈</span><span>Market research and competitor analysis</span></li>
+        <li><span class="highlight-icon" aria-hidden="true">♧</span><span>Learn from real failed startups</span></li>
+      </ul>
+      <div class="hero-actions">
+        <a class="button primary hero-primary" href="{{ url_for('submit_idea') }}">Validate My Idea <span aria-hidden="true">→</span></a>
+        <button class="button hero-secondary" type="button" data-open-dialog="how-dialog"><span aria-hidden="true">▷</span> Watch How It Works</button>
+        <a class="button hero-mobile-login" href="#hero-login-card">Login</a>
+      </div>
+      <p class="hero-trust"><span aria-hidden="true">✓</span> Free to try. No credit card needed.</p>
+    </div>
+
+    <section class="hero-login-card" id="hero-login-card" aria-labelledby="hero-login-title">
+      <div class="login-card-header">
+        <span class="login-card-mark" aria-hidden="true">✳</span>
+        <div><h2 id="hero-login-title">Welcome back</h2><p>Log in to see your saved ideas</p></div>
+      </div>
+      <form class="hero-login-form" id="hero-login-form" method="post" action="{{ url_for('login') }}">
+        <div class="hero-field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="hero-email-error">
+          <span class="hero-field-error" id="hero-email-error" aria-live="polite"></span>
+        </div>
+        <div class="hero-field">
+          <label for="password">Password</label>
+          <div class="hero-password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required aria-describedby="hero-password-error">
+            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <span class="hero-field-error" id="hero-password-error" aria-live="polite"></span>
+        </div>
+        <div class="hero-login-options">
+          <label class="remember-label"><input id="remember-me" type="checkbox"> <span>Remember me</span></label>
+          <a href="{{ url_for('login') }}" class="hero-forgot">Forgot password?</a>
+        </div>
+        <button class="button primary hero-login-submit" type="submit">Log in <span aria-hidden="true">→</span></button>
+        <div class="hero-divider"><span>or</span></div>
+        <button class="button hero-google-button" id="google-demo-button" type="button"><span class="google-g" aria-hidden="true">G</span> Continue with Google</button>
+        <p class="google-note" id="google-demo-note" aria-live="polite"></p>
+      </form>
+      <p class="hero-register">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }} hero-login-flash" role="status">{{ message }}</div>
+      {% endfor %}
+    </section>
+  </div>
+  <a class="scroll-cue" href="#home-content"><span aria-hidden="true">↓</span> Scroll to explore</a>
+</section>
+
+<div class="stats-strip reveal" id="home-content" aria-label="Platform overview">
+  <div><strong class="count-up" data-count="10">10</strong><span>idea prompts</span></div>
+  <div><strong class="count-up" data-count="100">100</strong><span>point score framework</span></div>
+  <div><strong class="count-up" data-count="30">30</strong><span>startup case studies</span></div>
+</div>
+
+<section class="home-section">
+  <div class="section-heading">
+    <span class="eyebrow">A clear path forward</span>
+    <h2>How it works</h2>
+    <p>Turn an early idea into practical questions worth answering.</p>
+  </div>
+  <div class="grid-3">
+    <article class="card feature-card reveal"><span class="feature-icon" aria-hidden="true">✎</span><span class="step-number">01</span><h3>Submit your idea</h3><p>Share the customer, problem, market, and business model you're exploring.</p></article>
+    <article class="card feature-card reveal"><span class="feature-icon" aria-hidden="true">◉</span><span class="step-number">02</span><h3>Review the signals</h3><p>See how clearly your submission covers key validation dimensions.</p></article>
+    <article class="card feature-card reveal"><span class="feature-icon" aria-hidden="true">⚑</span><span class="step-number">03</span><h3>Choose what to test</h3><p>Use case studies and practical prompts to plan a better next experiment.</p></article>
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-heading">
+    <span class="eyebrow">Your founder toolkit</span>
+    <h2>Everything to pressure-test your next move.</h2>
+  </div>
+  <div class="grid-4">
+    <a class="card feature-card feature-link-card reveal" href="{{ url_for('market_research') }}"><span class="feature-icon" aria-hidden="true">⌕</span><h3>Market research</h3><p>Map customer questions and market assumptions.</p><span class="card-arrow">Explore research →</span></a>
+    <a class="card feature-card feature-link-card reveal" href="{{ url_for('competitor_analysis') }}"><span class="feature-icon" aria-hidden="true">◫</span><h3>Competitor analysis</h3><p>Compare alternatives and sharpen your positioning.</p><span class="card-arrow">Explore competitors →</span></a>
+    <a class="card feature-card feature-link-card reveal" href="{{ url_for('failure_analysis') }}"><span class="feature-icon" aria-hidden="true">♧</span><h3>Failure analysis</h3><p>Explore common risks and lessons to investigate.</p><span class="card-arrow">Explore patterns →</span></a>
+    <a class="card feature-card feature-link-card reveal" href="{{ url_for('idea_comparison') }}"><span class="feature-icon" aria-hidden="true">⇄</span><h3>Idea comparison</h3><p>Review the details of ideas in your current session.</p><span class="card-arrow">Compare ideas →</span></a>
+  </div>
+</section>
+
+<section class="home-section demo-preview">
+  <div class="section-heading">
+    <span class="eyebrow">A peek at your report</span>
+    <h2>Clear signals, not false certainty.</h2>
+    <p>Example presentation only. Your actual report reflects the information you submit.</p>
+  </div>
+  <div class="grid-2">
+    <article class="card demo-score-card reveal">
+      <span class="evidence-label">Illustrative demo score</span>
+      <div class="score-overview"><div class="score-ring"><span>76<small>out of 100</small></span></div><div><h3>Good detail to build on</h3><p class="muted">A heuristic signal—not a prediction of success or verified market evidence.</p></div></div>
+      <div class="demo-bars"><div><span>Problem clarity</span><div class="progress"><span style="width:82%"></span></div></div><div><span>Customer detail</span><div class="progress"><span style="width:68%"></span></div></div><div><span>Revenue model</span><div class="progress"><span style="width:55%"></span></div></div></div>
+    </article>
+    <article class="card verdict-preview reveal">
+      <span class="eyebrow">Example next step</span>
+      <div class="verdict-icon improve" aria-hidden="true">✦</div>
+      <span class="verdict-badge improve"><span aria-hidden="true">💡</span> Improve It</span>
+      <h3>Validate the riskiest assumption first.</h3>
+      <p class="muted">Talk with potential customers before you invest in a full build.</p>
+      <a class="button" href="{{ url_for('validator') }}">See the validation approach →</a>
+    </article>
+  </div>
+</section>
+
+<section class="home-section graveyard-teaser">
+  <div class="section-heading">
+    <span class="eyebrow">Lessons from the graveyard</span>
+    <h2>Famous startup stories, useful questions.</h2>
+    <p>Outcomes are complicated. Start with the source and look for the context behind each story.</p>
+  </div>
+  <div class="grid-3">
+    <a class="card tombstone-card reveal" href="{{ url_for('failed_startup', startup_slug='quibi') }}"><span class="tombstone-icon" aria-hidden="true">♧</span><span class="status failed">2020 · Technology</span><h3>Quibi</h3><p>Explore a reported shutdown and the strategic questions it raises.</p><span class="card-arrow">Read case study →</span></a>
+    <a class="card tombstone-card reveal" href="{{ url_for('failed_startup', startup_slug='webvan') }}"><span class="tombstone-icon" aria-hidden="true">♧</span><span class="status failed">2001 · E-commerce</span><h3>Webvan</h3><p>Consider expansion pace, infrastructure, and demand assumptions.</p><span class="card-arrow">Read case study →</span></a>
+    <a class="card tombstone-card reveal" href="{{ url_for('failed_startup', startup_slug='pets-com') }}"><span class="tombstone-icon" aria-hidden="true">♧</span><span class="status failed">2000 · E-commerce</span><h3>Pets.com</h3><p>Investigate fulfilment costs, margins, and customer acquisition.</p><span class="card-arrow">Read case study →</span></a>
+  </div>
+  <div class="button-row" style="margin-top:18px"><a class="button" href="{{ url_for('graveyard') }}">Explore all case studies →</a></div>
+</section>
+
+<section class="home-section">
+  <div class="section-heading"><span class="eyebrow">Founder reflections</span><h2>Questions worth asking early.</h2><p>Illustrative prompts, not customer testimonials.</p></div>
+  <div class="card carousel reveal" aria-roledescription="carousel" aria-label="Founder reflection prompts">
+    <div class="carousel-slide" aria-live="polite">
+      <span class="feature-icon" aria-hidden="true">“</span>
+      <blockquote>What would I need to learn from five real customers before building this?</blockquote>
+      <p class="muted">A customer discovery prompt</p>
+    </div>
+    <div class="carousel-controls"><button class="button carousel-prev" type="button" aria-label="Previous prompt">←</button><span class="carousel-position" aria-live="polite">1 / 3</span><button class="button carousel-next" type="button" aria-label="Next prompt">→</button></div>
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-heading"><span class="eyebrow">Frequently asked</span><h2>Good to know before you start.</h2></div>
+  <div class="faq-list">
+    <details class="faq-item"><summary>Does the score predict whether my startup will succeed?</summary><p>No. It is a demo heuristic based on the detail in your submission. It is not a forecast or a substitute for customer and market research.</p></details>
+    <details class="faq-item"><summary>Are the failed startup case studies sourced?</summary><p>Case summaries include source references on their detail pages. Review those sources for context; company outcomes can be complex.</p></details>
+    <details class="faq-item"><summary>Is my idea stored permanently?</summary><p>This prototype keeps ideas in your signed browser session unless an external workflow is configured. Do not include sensitive information.</p></details>
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="home-cta reveal">
+    <div><h2>Great ideas get stronger when they're challenged.</h2><p>Start with the problem you want to solve, then discover what to explore next.</p></div>
+    <a class="button primary" href="{{ url_for('submit_idea') }}">Validate My Idea <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<dialog class="how-dialog" id="how-dialog" aria-labelledby="how-dialog-title">
+  <div class="dialog-content">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Close dialog">×</button>
+    <span class="eyebrow">A three-step overview</span>
+    <h2 id="how-dialog-title">How it works</h2>
+    <video class="dialog-video" controls playsinline preload="none" poster="{{ url_for('static', filename='images/hero-poster.svg') }}">
+      <source src="{{ url_for('static', filename='videos/business.mp4') }}" type="video/mp4">
+      Your browser does not support embedded video.
+    </video>
+    <p class="muted">Add a business-life video at <code>website/videos/business.mp4</code>. Until then, the gradient fallback and steps remain available.</p>
+    <div class="button-row"><a class="button primary" href="{{ url_for('submit_idea') }}">Start validating →</a><button class="button" type="button" data-close-dialog>Close</button></div>
+  </div>
+</dialog>
+{% endblock %}

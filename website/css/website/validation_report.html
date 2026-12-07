@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Validation Report | Idea Graveyard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Validation report</span><h1>{{ idea.get("idea_name", "Report status") if idea else "Report status" }}</h1></div><a class="button" href="/submit-idea">Submit another idea</a></div>
+{% if not idea %}
+  <div class="card"><h2>No submitted idea found</h2><p class="muted">Submit an idea first. Data in this prototype exists only for this browser session.</p><a class="button primary" href="/submit-idea">Submit idea</a></div>
+{% else %}
+  <div class="demo-banner">
+    {% if idea.report_status == "sent_to_webhook" %}
+      The configured n8n webhook accepted the submission. That does not confirm Google Sheets storage, Gemini completion, or report availability.
+    {% elif idea.report_status == "delivery_failed" %}
+      Delivery to n8n failed. The idea is still present in this browser session; check the webhook URL and server logs, then try submitting again.
+    {% else %}
+      No n8n webhook is configured. This idea is stored in this browser session only; no AI analysis has been run.
+    {% endif %}
+    {% if gemini_configured %} A Gemini key is configured, but this app does not call Gemini directly.{% else %} Configure Gemini through the n8n workflow; no API key is currently set.{% endif %}
+    {% if n8n_configured %} The webhook URL is configured, but downstream workflow execution has not been verified.{% endif %}
+  </div>
+  <div class="grid-3">
+    <article class="card">
+      <h2>Idea signal</h2>
+      <div class="score-overview">
+        <div class="score-ring animated-score" style="--score-deg: {{ idea.validation_score * 3.6 }}deg" data-score="{{ idea.validation_score }}" role="img" aria-label="Demo validation score: {{ idea.validation_score }} out of 100"><span>{{ idea.validation_score }}<small>out of 100</small></span></div>
+        <p class="muted">A heuristic score based on the detail in your submission. It is not a prediction of success, and historical matches do not determine this score.</p>
+      </div>
+    </article>
+    <article class="card"><h2>Detected category</h2><div class="metric">{{ idea.category }}</div><p class="muted">Identified from the industry and idea description.</p></article>
+    <article class="card"><h2>Graveyard matches</h2><div class="metric">{{ idea.graveyard_matches|length }}</div><p class="muted">{% if idea.graveyard_sheet_live %}Relevant records loaded from the configured Google Sheet.{% else %}Relevant records currently use the built-in demo database.{% endif %}</p></article>
+  </div>
+  <article class="card" style="margin-top:16px">
+    <div class="icon-heading"><span class="icon-tile" aria-hidden="true">⌁</span><div><h2 style="margin-bottom:3px">Submission signal breakdown</h2><p class="muted" style="margin:0">Heuristic points reflect the detail present in your answers, not independently verified market evidence.</p></div></div>
+    {% set score_maxima = {"Market Demand": 14, "Problem Severity": 14, "Target Audience": 14, "Competition": 12, "Revenue Model": 15, "Feasibility": 16, "Uniqueness": 15} %}
+    <div style="margin-top:24px">
+      {% for criterion, value in idea.score_criteria.items() %}
+      {% set percentage = (value / score_maxima[criterion] * 100)|round|int %}
+      <div class="score-category">
+        <div><strong>{{ criterion }}</strong><br><small class="muted">{{ idea.score_explanations[criterion] }}</small></div>
+        <div class="progress progress-animate" role="progressbar" aria-label="{{ criterion }}" aria-valuemin="0" aria-valuemax="{{ score_maxima[criterion] }}" aria-valuenow="{{ value }}"><span style="width:{{ percentage }}%"></span></div>
+        <strong>{{ value }}/{{ score_maxima[criterion] }}</strong>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+  <div class="grid-2" style="margin-top:16px">
+    <article class="card">
+      <span class="evidence-label">Your submission · heuristic</span>
+      <h2>Strongest detail signals</h2>
+      <ul>{% for criterion, value in idea.score_criteria.items() %}{% if value / score_maxima[criterion] >= 0.65 %}<li><strong>{{ criterion }}</strong> — {{ idea.score_explanations[criterion] }}</li>{% endif %}{% endfor %}</ul>
+      <p class="muted">These are signals in the information you provided, not proof of customer demand.</p>
+    </article>
+    <article class="card">
+      <span class="evidence-label suggestion-label">Your submission · heuristic</span>
+      <h2>Areas to clarify</h2>
+      <ul>{% for criterion, value in idea.score_criteria.items() %}{% if value / score_maxima[criterion] < 0.65 %}<li><strong>{{ criterion }}</strong> — {{ idea.score_explanations[criterion] }}</li>{% endif %}{% endfor %}</ul>
+      <p class="muted">Use these prompts to gather evidence and improve the next version of your idea.</p>
+    </article>
+  </div>
+  <article class="card" style="margin-top:16px">
+    <div class="icon-heading"><span class="icon-tile" aria-hidden="true">◈</span><div><span class="evidence-label">Historical records</span><h2 style="margin:0">Similar startup case studies</h2></div></div>
+    {% if idea.graveyard_matches %}
+      {% for match in idea.graveyard_matches %}
+      <div class="card" style="margin-top:14px"><strong>{{ match.name }}</strong> <span class="status pending">{{ match.category }} · {{ match.failure_year }}{% if match.country %} · {{ match.country }}{% endif %}</span><p class="muted">{{ match.description }}</p><p><strong>Reported challenge:</strong> {{ match.failure_reason }}</p>{% if match.source_url %}<a class="button" href="{{ match.source_url }}" target="_blank" rel="noopener noreferrer">Read source <span aria-hidden="true">↗</span></a>{% endif %}</div>
+      {% endfor %}
+    {% else %}
+      <p>No closely related failed startup was found in our current Graveyard Database.</p>
+      <p class="muted">This means no close comparison was found. It does not prove that the idea is unique or successful.</p>
+    {% endif %}
+  </article>
+  <div class="grid-2" style="margin-top:16px">
+    <article class="card">
+      <span class="evidence-label">Source-based case data</span><h2>Reported challenges</h2>
+      {% if idea.graveyard_matches %}
+        <ul>{% for match in idea.graveyard_matches %}<li><strong>{{ match.name }}:</strong> {{ match.failure_reason }}{% if match.source_url %} <a href="{{ match.source_url }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}</li>{% endfor %}</ul>
+      {% else %}
+        <p class="muted">No relevant historical case was matched, so no startup-specific reported challenge is shown.</p>
+      {% endif %}
+    </article>
+    <article class="card">
+      <span class="evidence-label suggestion-label">AI-generated suggestions</span><h2>Recommendations to explore</h2>
+      {% if idea.ai_analysis and idea.ai_analysis.recommendations %}
+        <ul>{% for recommendation in idea.ai_analysis.recommendations %}<li>{{ recommendation }}</li>{% endfor %}</ul>
+      {% else %}
+        <p class="muted">No Gemini analysis was generated. Configure GEMINI_API_KEY for a live test, or add the analysis to a tested n8n workflow.</p>
+      {% endif %}
+    </article>
+  </div>
+  {% if idea.ai_analysis %}
+  <div class="grid-2" style="margin-top:16px">
+    <article class="card"><span class="evidence-label suggestion-label">AI-generated suggestions</span><h2>Potential similarities</h2>{% if idea.ai_analysis.similarities %}<ul>{% for item in idea.ai_analysis.similarities %}<li>{{ item }}</li>{% endfor %}</ul>{% else %}<p class="muted">No similarities returned.</p>{% endif %}{% if idea.ai_analysis.historical_risks %}<h3>AI-identified risks to verify</h3><ul>{% for item in idea.ai_analysis.historical_risks %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}</article>
+    <article class="card"><span class="evidence-label suggestion-label">AI-generated suggestions</span><h2>Differences and mistakes to avoid</h2>{% if idea.ai_analysis.differences %}<ul>{% for item in idea.ai_analysis.differences %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}{% if idea.ai_analysis.mistakes_to_avoid %}<h3>Potential mistakes</h3><ul>{% for item in idea.ai_analysis.mistakes_to_avoid %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}</article>
+  </div>
+  {% endif %}
+  <div class="button-row" style="margin-top:16px">
+    {% if not idea.saved %}<form method="post" action="/saved-ideas/{{ idea.id }}/save"><button class="button" type="submit">Save idea</button></form>{% else %}<span class="status success">Saved</span>{% endif %}
+    <a class="button" href="/idea-comparison">Compare ideas</a>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Submit Idea | Idea Graveyard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Idea intake</span><h1>Submit your startup idea</h1></div></div>
+<div class="demo-banner">
+  {% if google_form_url %}<a href="{{ google_form_url }}" target="_blank" rel="noopener">Open your configured Google Form</a>. {% endif %}
+  {% if n8n_configured %}Submissions will be sent to the configured n8n webhook. Workflow completion is not assumed.{% else %}This form currently stores data in the browser session only; configure an n8n webhook to send it for Google Sheets processing.{% endif %}
+  {% if sheets_configured %} A Google Sheets URL is configured, but connectivity is not verified by this page.{% endif %}
+</div>
+<div class="submit-layout">
+<aside class="card submit-aside">
+  <span class="eyebrow">A stronger starting point</span>
+  <h2>Make the idea specific. Make the next step testable.</h2>
+  <p class="muted">Clear answers help surface what you know, what you assume, and what you still need to learn.</p>
+  <div class="submit-illustration" aria-hidden="true"><div class="submit-orbit"></div><span>✦</span><i>01</i><b>02</b></div>
+  <div class="submit-checklist"><div><span>01</span><strong>Define the problem</strong></div><div><span>02</span><strong>Name the customer</strong></div><div><span>03</span><strong>Describe the evidence</strong></div></div>
+  <p class="submit-privacy">Keep private or sensitive information out of your answers.</p>
+</aside>
+<div class="submit-form-column">
+<p class="muted">Answer all ten questions as clearly as possible. Avoid including private or sensitive information.</p>
+<form method="post" class="card">
+  <div class="form-grid">
+    <div class="field"><label>1. What is your idea name?</label><input name="idea_name" required placeholder="Example: StudyMate"><small>Use a short, memorable working name.</small></div>
+    <div class="field"><label>2. Describe your business idea.</label><textarea name="business_idea" required placeholder="Example: A platform that matches students with local tutors."></textarea></div>
+    <div class="field"><label>3. What problem does your idea solve?</label><textarea name="problem" required placeholder="Example: Students struggle to find trusted tutors quickly."></textarea></div>
+    <div class="field"><label>4. Who are your target customers?</label><textarea name="customers" required placeholder="Example: High school students and parents in Karachi."></textarea></div>
+    <div class="field"><label>5. Which industry?</label><select name="industry" required><option value="">Select industry</option><option>Education technology</option><option>Health technology</option><option>Fintech</option><option>Retail and ecommerce</option><option>Transportation</option><option>SaaS</option><option>Other</option></select></div>
+    <div class="field"><label>6. Which country do you want to target?</label><input name="country" required placeholder="Pakistan"></div>
+    <div class="field"><label>7. What is your revenue model?</label><textarea name="revenue_model" required placeholder="Example: Monthly subscription plus tutor commission."></textarea></div>
+    <div class="field"><label>8. Estimated investment?</label><input name="investment" required placeholder="Example: $10,000"></div>
+    <div class="field"><label>9. Who are your competitors?</label><textarea name="competitors" required placeholder="List direct and indirect alternatives."></textarea></div>
+    <div class="field"><label>10. What makes your idea different?</label><textarea name="difference" required placeholder="Explain your strongest advantage or unique insight."></textarea></div>
+  </div>
+  <div class="button-row" style="margin-top:22px"><button class="button primary" type="submit">Submit and prepare report</button></div>
+</form>
+</div>
+</div>
+{% endblock %}
